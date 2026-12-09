@@ -4,5 +4,14 @@ resource "azurerm_site_recovery_vmware_replication_policy_association" "site_rec
   name              = each.value.name
   policy_id         = each.value.policy_id
   recovery_vault_id = each.value.recovery_vault_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
