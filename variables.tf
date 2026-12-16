@@ -30,6 +30,21 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.site_recovery_vmware_replication_policy_associations : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.recovery_vault_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.site_recovery_vmware_replication_policy_associations : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.policy_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
